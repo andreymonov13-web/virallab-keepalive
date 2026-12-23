@@ -1,0 +1,15 @@
+name: Keep ViralLab AI Awake 24/7
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Health Endpoint
+        run: |
+          curl -fsSL --retry 3 --retry-delay 5 --max-time 75 https://virallab-ai-bot.onrender.com/health
+          echo ""
